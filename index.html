@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kise_love_shop — Премиальная одежда и ИИ-стилист</title>
+    <!-- Подключение премиальных шрифтов: Cormorant Garamond для акцентов и Inter для интерфейса -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Верхняя информационная строка -->
+    <div class="top-bar">
+        <p>Бесплатная доставка по России при заказе от 15 000 ₽ &nbsp;|&nbsp; Оплата по СБП без комиссии</p>
+    </div>
+
+    <!-- Шапка сайта -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <!-- Кнопка мобильного меню -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- Навигация (левая часть) -->
+            <nav class="nav" id="mainNav">
+                <a href="#catalog" class="nav-link">Каталог</a>
+                <a href="#ai-stylist" class="nav-link nav-link--accent">ИИ-Стилист</a>
+                <a href="#about" class="nav-link">О бренде</a>
+            </nav>
+
+            <!-- Логотип (центр) -->
+            <a href="#" class="logo">
+                KISE_LOVE_SHOP
+            </a>
+
+            <!-- Действия пользователя (правая часть) -->
+            <div class="header-actions">
+                <!-- Быстрый поиск -->
+                <div class="search-box">
+                    <input type="text" id="headerSearchInput" class="search-input" placeholder="Поиск вещей..." aria-label="Поиск по каталогу">
+                    <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+
+                <!-- Кнопка открытия корзины -->
+                <button class="cart-btn" id="openCartBtn" aria-label="Открыть корзину">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Главный экран (Hero-секция) -->
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <span class="hero-subtitle">Новая коллекция Осень / Зима</span>
+                <h1 class="hero-title">Эстетика современного минимализма</h1>
+                <p class="hero-description">
+                    Идеальный крой, натуральные ткани и персональный подбор капсульного гардероба с помощью искусственного интеллекта.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#catalog" class="btn btn-primary">Смотреть коллекцию</a>
+                    <a href="#ai-stylist" class="btn btn-outline-light">Подобрать образ с ИИ</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция ИИ-стилиста -->
+        <section class="ai-stylist-section" id="ai-stylist">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Персональный помощник</span>
+                    <h2 class="section-title">ИИ-Стилист Kise_love</h2>
+                    <p class="section-subtitle">
+                        Укажите ваши параметры, повод и бюджет — наш алгоритм мгновенно соберет гармоничный образ из вещей в наличии.
+                    </p>
+                </div>
+
+                <div class="ai-stylist-wrapper">
+                    <!-- Форма параметров для ИИ -->
+                    <form class="ai-form" id="aiStylistForm">
+                        <div class="ai-form-grid">
+                            <div class="form-group">
+                                <label for="aiGender">Для кого</label>
+                                <select id="aiGender" required>
+                                    <option value="female">Женский образ</option>
+                                    <option value="male">Мужской образ</option>
+                                    <option value="unisex">Унисекс / Оверсайз</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="aiHeight">Ваш рост (см)</label>
+                                <input type="number" id="aiHeight" min="140" max="220" value="172" placeholder="Например, 172" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="aiOccasion">Повод</label>
+                                <select id="aiOccasion" required>
+                                    <option value="casual">Повседневный / Город</option>
+                                    <option value="office">Деловой / Офис</option>
+                                    <option value="evening">Вечерний выход / Свидание</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="aiBudget">Бюджет на весь образ (₽)</label>
+                                <select id="aiBudget" required>
+                                    <option value="25000">До 25 000 ₽</option>
+                                    <option value="45000" selected>До 45 000 ₽</option>
+                                    <option value="80000">До 80 000 ₽</option>
+                                    <option value="999999">Без ограничений</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="ai-form-footer">
+                            <button type="submit" class="btn btn-primary btn-ai" id="aiSubmitBtn">
+                                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"></path>
+                                </svg>
+                                Подобрать идеальный образ
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Результат работы ИИ-стилиста (скрыт до отправки формы) -->
+                    <div class="ai-result" id="aiResult" style="display: none;">
+                        <div class="ai-result-header">
+                            <div>
+                                <h3 class="ai-result-title">Ваш персональный образ готов</h3>
+                                <p class="ai-result-comment" id="aiComment"></p>
+                            </div>
+                            <div class="ai-result-total">
+                                <span>Итого за образ:</span>
+                                <strong id="aiTotalPrice">0 ₽</strong>
+                            </div>
+                        </div>
+
+                        <!-- Сетка подобранных вещей -->
+                        <div class="ai-outfit-grid" id="aiOutfitGrid"></div>
+
+                        <div class="ai-result-actions">
+                            <button type="button" class="btn btn-primary" id="addEntireOutfitBtn">
+                                Добавить весь образ в корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция каталога с живыми фильтрами -->
+        <section class="catalog-section" id="catalog">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Коллекция</span>
+                    <h2 class="section-title">Каталог одежды</h2>
+                </div>
+
+                <!-- Панель фильтров и сортировки -->
+                <div class="filters-bar">
+                    <div class="filters-controls">
+                        <!-- Категория -->
+                        <div class="filter-group">
+                            <label for="filterCategory">Категория</label>
+                            <select id="filterCategory">
+                                <option value="all">Все категории</option>
+                                <option value="outerwear">Верхняя одежда</option>
+                                <option value="knitwear">Трикотаж и худи</option>
+                                <option value="tops">Рубашки и топы</option>
+                                <option value="bottoms">Брюки и юбки</option>
+                                <option value="accessories">Аксессуары и обувь</option>
+                            </select>
+                        </div>
+
+                        <!-- Размер -->
+                        <div class="filter-group">
+                            <label for="filterSize">Размер</label>
+                            <select id="filterSize">
+                                <option value="all">Любой размер</option>
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="ONE SIZE">ONE SIZE</option>
+                            </select>
+                        </div>
+
+                        <!-- Цвет -->
+                        <div class="filter-group">
+                            <label for="filterColor">Цвет</label>
+                            <select id="filterColor">
+                                <option value="all">Все цвета</option>
+                                <option value="Черный">Черный</option>
+                                <option value="Белый">Белый / Молочный</option>
+                                <option value="Бежевый">Бежевый / Кэмел</option>
+                                <option value="Серый">Серый / Графит</option>
+                                <option value="Синий">Темно-синий</option>
+                                <option value="Бордовый">Бордовый</option>
+                            </select>
+                        </div>
+
+                        <!-- Максимальная цена -->
+                        <div class="filter-group filter-group--price">
+                            <label for="filterPrice">Цена до: <span id="filterPriceValue">50 000 ₽</span></label>
+                            <input type="range" id="filterPrice" min="3000" max="50000" step="1000" value="50000">
+                        </div>
+                    </div>
+
+                    <div class="filters-meta">
+                        <span class="products-count" id="productsCount">Найдено: 0 товаров</span>
+                        <div class="sort-group">
+                            <select id="sortProducts" aria-label="Сортировка товаров">
+                                <option value="default">По умолчанию</option>
+                                <option value="price-asc">Сначала дешевле</option>
+                                <option value="price-desc">Сначала дороже</option>
+                            </select>
+                            <button type="button" class="btn-reset-filters" id="resetFiltersBtn">Сбросить</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сетка товаров (заполняется через JS) -->
+                <div class="products-grid" id="productsGrid"></div>
+
+                <!-- Заглушка, если ничего не найдено -->
+                <div class="empty-catalog" id="emptyCatalog" style="display: none;">
+                    <p>По вашему запросу товаров не найдено. Попробуйте изменить параметры фильтрации.</p>
+                    <button type="button" class="btn btn-outline-dark" id="emptyResetBtn">Сбросить все фильтры</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция о бренде -->
+        <section class="about-section" id="about">
+            <div class="container about-grid">
+                <div class="about-content">
+                    <span class="section-tag">Философия</span>
+                    <h2 class="section-title">Больше, чем просто одежда</h2>
+                    <p>
+                        <strong>Kise_love_shop</strong> — это бренд, созданный на стыке вневременной классики и современных технологий. Мы отбираем премиальные материалы: итальянскую шерсть, плотный органический хлопок и нежный кашемир.
+                    </p>
+                    <p>
+                        Каждая вещь проектируется так, чтобы легко сочетаться с остальной коллекцией, формируя идеальный базовый и акцентный гардероб на каждый день.
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Натуральные ткани</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">ИИ</span>
+                        <span class="stat-label">Умный подбор образов</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Быстрая доставка и СБП</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo footer-logo">KISE_LOVE_SHOP</div>
+                <p class="footer-text">
+                    Интернет-магазин дизайнерской одежды с персональным ИИ-стилистом.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Покупателям</h4>
+                <ul>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#ai-stylist">ИИ-Стилист</a></li>
+                    <li><a href="#about">О бренде</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Оплата и доставка</h4>
+                <ul>
+                    <li>Оплата через СБП (QR-код)</li>
+                    <li>Банковские карты РФ</li>
+                    <li>Доставка СДЭК и курьером</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <ul>
+                    <li>support@kiseloveshop.ru</li>
+                    <li>+7 (800) 555-35-35</li>
+                    <li>Москва, ул. Большая Никитская, 14</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Kise_love_shop. DEMO-версия прототипа.</p>
+        </div>
+    </footer>
+
+    <!-- ================= МОДАЛЬНЫЕ ОКНА И ПАНЕЛИ ================= -->
+
+    <!-- Затемнение фона (Backdrop) -->
+    <div class="backdrop" id="backdrop"></div>
+
+    <!-- Выдвижная корзина (Cart Drawer) -->
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+        <div class="cart-header">
+            <h3>Корзина</h3>
+            <button type="button" class="close-btn" id="closeCartBtn" aria-label="Закрыть корзину">&times;</button>
+        </div>
+
+        <div class="cart-body" id="cartBody">
+            <!-- Список товаров в корзине рендерится через JS -->
+        </div>
+
+        <div class="cart-footer" id="cartFooter">
+            <div class="cart-summary">
+                <span>Итого к оплате:</span>
+                <strong id="cartTotalPrice">0 ₽</strong>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" id="proceedToCheckoutBtn">
+                Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <!-- Модальное окно: Карточка товара (быстрый просмотр и выбор размера) -->
+    <div class="modal" id="productModal" aria-hidden="true">
+        <div class="modal-content modal-content--product">
+            <button type="button" class="close-btn modal-close" id="closeProductModal" aria-label="Закрыть окно">&times;</button>
+            <div class="product-modal-grid" id="productModalBody">
+                <!-- Контент карточки товара рендерится через JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно: Оформление заказа и оплата (СБП / Карта) -->
+    <div class="modal" id="checkoutModal" aria-hidden="true">
+        <div class="modal-content modal-content--checkout">
+            <button type="button" class="close-btn modal-close" id="closeCheckoutModal" aria-label="Закрыть окно">&times;</button>
+            
+            <!-- Шаг 1: Форма оформления -->
+            <div id="checkoutFormStep">
+                <h2 class="modal-title">Оформление заказа</h2>
+                <form id="checkoutForm">
+                    <div class="checkout-section">
+                        <h4>1. Контактные данные</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName">Имя и Фамилия</label>
+                                <input type="text" id="customerName" required placeholder="Анна Смирнова">
+                            </div>
+                            <div class="form-group">
+                                <label for="customerPhone">Телефон</label>
+                                <input type="tel" id="customerPhone" required placeholder="+7 (999) 000-00-00">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="customerAddress">Адрес доставки</label>
+                            <input type="text" id="customerAddress" required placeholder="г. Москва, ул. Тверская, д. 10, кв. 5">
+                        </div>
+                    </div>
+
+                    <div class="checkout-section">
+                        <h4>2. Способ оплаты</h4>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="sbp" checked>
+                                <div class="payment-card">
+                                    <span class="payment-badge">Рекомендуем</span>
+                                    <strong>СБП (Система Быстрых Платежей)</strong>
+                                    <small>Мгновенная оплата по QR-коду без комиссии</small>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="card">
+                                <div class="payment-card">
+                                    <strong>Банковская карта</strong>
+                                    <small>МИР, Visa, Mastercard</small>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Блок имитации QR-кода СБП -->
+                        <div class="sbp-qr-box" id="sbpQrBox">
+                            <div class="qr-placeholder">
+                                <!-- Стилизованный SVG QR-код для DEMO -->
+                                <svg viewBox="0 0 100 100" class="qr-svg">
+                                    <rect x="5" y="5" width="25" height="25" fill="none" stroke="#111" stroke-width="4"/>
+                                    <rect x="12" y="12" width="11" height="11" fill="#111"/>
+                                    <rect x="70" y="5" width="25" height="25" fill="none" stroke="#111" stroke-width="4"/>
+                                    <rect x="77" y="12" width="11" height="11" fill="#111"/>
+                                    <rect x="5" y="70" width="25" height="25" fill="none" stroke="#111" stroke-width="4"/>
+                                    <rect x="12" y="77" width="11" height="11" fill="#111"/>
+                                    <path d="M40 10h10v10H40zM55 15h10v10H55zM40 30h20v10H40zM10 40h15v15H10zM35 45h15v15H35zM60 40h30v10H60zM55 55h15v15H55zM75 60h15v20H75zM40 70h10v20H40zM60 80h10v15H60z" fill="#111"/>
+                                </svg>
+                            </div>
+                            <div class="sbp-info">
+                                <p><strong>Оплата по СБП (ЮKassa / Т-Касса DEMO)</strong></p>
+                                <p>Наведите камеру смартфона на QR-код в приложении вашего банка или нажмите кнопку «Оплатить» ниже для имитации подтверждения.</p>
+                            </div>
+                        </div>
+
+                        <!-- Блок ввода данных карты (скрыт по умолчанию) -->
+                        <div class="card-input-box" id="cardInputBox" style="display: none;">
+                            <div class="form-group">
+                                <label for="cardNumber">Номер карты</label>
+                                <input type="text" id="cardNumber" placeholder="2200 7007 0000 0000" maxlength="19">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cardExpiry">Срок действия</label>
+                                    <input type="text" id="cardExpiry" placeholder="12/28" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardCvc">CVC</label>
+                                    <input type="password" id="cardCvc" placeholder="123" maxlength="3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="checkout-footer">
+                        <div class="checkout-total">
+                            <span>К оплате:</span>
+                            <strong id="checkoutTotalPrice">0 ₽</strong>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full" id="confirmOrderBtn">
+                            Оплатить заказ
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Шаг 2: Успешная оплата (скрыт до подтверждения) -->
+            <div id="checkoutSuccessStep" class="checkout-success" style="display: none;">
+                <div class="success-icon">✓</div>
+                <h2>Заказ успешно оплачен!</h2>
+                <p>Номер вашего заказа: <strong id="orderNumberDisplay">#KLS-0000</strong></p>
+                <p class="success-desc">
+                    Мы уже передали заказ на сборку. Информация об отслеживании отправлена на ваш телефон.
+                </p>
+                <button type="button" class="btn btn-primary" id="closeSuccessBtn">Вернуться в магазин</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Контейнер для всплывающих уведомлений (Toast) -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Подключение данных и логики -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+  </html>
