@@ -1,7 +1,7 @@
 /**
  * KISE_LOVE_SHOP — База тестовых товаров для DEMO-версии (15 позиций)
  */
-const PRODUCTS_DATA = [
+const PRODUCTS_DATA = (window.PRODUCTS_DATA = [
     {
         id: 1,
         name: "Двубортное шерстяное пальто Milano",
@@ -227,4 +227,4 @@ const PRODUCTS_DATA = [
         badge: "Деним",
         image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80"
     }
-];
+]);
