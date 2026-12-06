@@ -21,7 +21,7 @@
     <header class="header" id="header">
         <div class="container header-container">
             <!-- Кнопка мобильного меню -->
-            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Открыть меню">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -51,7 +51,7 @@
                 </div>
 
                 <!-- Кнопка открытия корзины -->
-                <button class="cart-btn" id="openCartBtn" aria-label="Открыть корзину">
+                <button type="button" class="cart-btn" id="openCartBtn" aria-label="Открыть корзину">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                         <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -67,15 +67,17 @@
         <!-- Главный экран (Hero-секция) -->
         <section class="hero">
             <div class="hero-overlay"></div>
-            <div class="container hero-content">
-                <span class="hero-subtitle">Новая коллекция Осень / Зима</span>
-                <h1 class="hero-title">Эстетика современного минимализма</h1>
-                <p class="hero-description">
-                    Идеальный крой, натуральные ткани и персональный подбор капсульного гардероба с помощью искусственного интеллекта.
-                </p>
-                <div class="hero-buttons">
-                    <a href="#catalog" class="btn btn-primary">Смотреть коллекцию</a>
-                    <a href="#ai-stylist" class="btn btn-outline-light">Подобрать образ с ИИ</a>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-subtitle">Новая коллекция Осень / Зима</span>
+                    <h1 class="hero-title">Эстетика современного минимализма</h1>
+                    <p class="hero-description">
+                        Идеальный крой, натуральные ткани и персональный подбор капсульного гардероба с помощью искусственного интеллекта.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary">Смотреть коллекцию</a>
+                        <a href="#ai-stylist" class="btn btn-outline-light">Подобрать образ с ИИ</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -139,7 +141,7 @@
                         </div>
                     </form>
 
-                    <!-- Результат работы ИИ-стилиста (скрыт до отправки формы) -->
+                    <!-- Результат работы ИИ-стилиста (скрыт по умолчанию до отправки формы) -->
                     <div class="ai-result" id="aiResult" style="display: none;">
                         <div class="ai-result-header">
                             <div>
@@ -469,8 +471,8 @@
     <!-- Контейнер для всплывающих уведомлений (Toast) -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- Подключение данных и логики -->
+    <!-- Подключение данных и логики (data.js строго перед app.js) -->
     <script src="data.js"></script>
     <script src="app.js"></script>
 </body>
-  </html>
+                                </html>
