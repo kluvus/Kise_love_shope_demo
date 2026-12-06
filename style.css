@@ -39,6 +39,9 @@
 html {
     scroll-behavior: smooth;
     font-size: 16px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 body {
@@ -47,7 +50,9 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
 }
 
 a {
@@ -74,7 +79,8 @@ img {
     width: 100%;
     max-width: 1320px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding-left: 24px;
+    padding-right: 24px;
 }
 
 /* Кнопки */
@@ -92,6 +98,7 @@ img {
     border-radius: var(--radius-sm);
     cursor: pointer;
     transition: var(--transition);
+    text-align: center;
 }
 
 .btn-primary {
@@ -145,18 +152,28 @@ img {
    ========================================================================== */
 
 .top-bar {
+    width: 100%;
     background-color: var(--text-primary);
     color: var(--bg-secondary);
     text-align: center;
     padding: 8px 16px;
     font-size: 0.78rem;
+    line-height: 1.4;
     letter-spacing: 0.04em;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.top-bar p {
+    margin: 0 auto;
+    max-width: 100%;
 }
 
 .header {
     position: sticky;
     top: 0;
     z-index: 100;
+    width: 100%;
     background-color: rgba(250, 249, 246, 0.92);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
@@ -289,6 +306,7 @@ img {
     border: none;
     cursor: pointer;
     padding: 4px;
+    flex-shrink: 0;
 }
 
 .mobile-menu-btn span {
@@ -304,6 +322,7 @@ img {
 
 .hero {
     position: relative;
+    width: 100%;
     min-height: 78vh;
     display: flex;
     align-items: center;
@@ -319,11 +338,13 @@ img {
     background: linear-gradient(90deg, rgba(20, 20, 20, 0.78) 0%, rgba(20, 20, 20, 0.35) 100%);
 }
 
+/* Важно: задаем только верхний и нижний padding, чтобы сохранялся боковой padding класса .container */
 .hero-content {
     position: relative;
     z-index: 2;
     max-width: 660px;
-    padding: 60px 0;
+    padding-top: 60px;
+    padding-bottom: 60px;
 }
 
 .hero-subtitle {
@@ -337,10 +358,12 @@ img {
 
 .hero-title {
     font-family: var(--font-serif);
-    font-size: clamp(2.6rem, 5vw, 4.2rem);
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
     font-weight: 600;
     line-height: 1.08;
     margin-bottom: 20px;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
 }
 
 .hero-description {
@@ -378,10 +401,11 @@ img {
 
 .section-title {
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
     font-weight: 600;
     line-height: 1.15;
     margin-bottom: 12px;
+    overflow-wrap: break-word;
 }
 
 .section-subtitle {
@@ -418,6 +442,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    min-width: 0;
 }
 
 .form-group label {
@@ -430,6 +455,7 @@ img {
 
 .form-group input,
 .form-group select {
+    width: 100%;
     padding: 12px 14px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
@@ -584,6 +610,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    min-width: 0;
 }
 
 .filter-group label {
@@ -594,6 +621,7 @@ img {
 }
 
 .filter-group select {
+    width: 100%;
     padding: 10px 12px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
@@ -627,6 +655,7 @@ img {
     display: flex;
     align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
 }
 
 .sort-group select {
@@ -634,6 +663,7 @@ img {
     border: 1px solid var(--border-color);
     border-radius: var(--radius-sm);
     background-color: var(--bg-primary);
+    max-width: 100%;
 }
 
 .btn-reset-filters {
@@ -916,11 +946,11 @@ img {
     color: var(--text-primary);
 }
 
-/* Выдвижная корзина */
+/* Выдвижная корзина (используем transform, чтобы не растягивать мобильный экран) */
 .cart-drawer {
     position: fixed;
     top: 0;
-    right: -440px;
+    right: 0;
     width: 100%;
     max-width: 420px;
     height: 100vh;
@@ -929,11 +959,12 @@ img {
     display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-lg);
-    transition: right 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: translateX(100%);
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .cart-drawer.active {
-    right: 0;
+    transform: translateX(0);
 }
 
 .cart-header {
@@ -1320,6 +1351,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 10px;
+    max-width: calc(100vw - 32px);
 }
 
 .toast {
@@ -1361,22 +1393,37 @@ img {
         display: flex;
     }
 
+    .header-container {
+        height: 68px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 1.35rem;
+        letter-spacing: 0.1em;
+    }
+
+    .header-actions {
+        flex: 0 0 auto;
+    }
+
     .nav {
         position: fixed;
-        top: 76px;
-        left: -100%;
+        top: 68px;
+        left: 0;
         width: 100%;
-        height: calc(100vh - 76px);
+        height: calc(100vh - 68px);
         background-color: var(--bg-secondary);
         flex-direction: column;
         justify-content: flex-start;
         padding: 40px 24px;
-        transition: left 0.3s ease;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
         z-index: 95;
     }
 
     .nav.active {
-        left: 0;
+        transform: translateX(0);
     }
 
     .search-box {
@@ -1396,8 +1443,59 @@ img {
 }
 
 @media (max-width: 560px) {
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .top-bar {
+        padding: 8px 14px;
+        font-size: 0.72rem;
+    }
+
+    .logo {
+        font-size: 1.15rem;
+        letter-spacing: 0.08em;
+    }
+
+    .hero {
+        min-height: 68vh;
+    }
+
+    .hero-content {
+        padding-top: 44px;
+        padding-bottom: 44px;
+    }
+
+    .hero-subtitle {
+        font-size: 0.75rem;
+        letter-spacing: 0.14em;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .ai-stylist-section,
+    .catalog-section,
+    .about-section {
+        padding: 56px 0;
+    }
+
     .ai-stylist-wrapper {
-        padding: 24px 18px;
+        padding: 22px 16px;
+    }
+
+    .filters-bar {
+        padding: 18px 16px;
     }
 
     .ai-form-grid,
@@ -1416,4 +1514,13 @@ img {
         flex-direction: column;
         text-align: center;
     }
-  }
+
+    .modal-content {
+        padding: 24px 18px;
+    }
+
+    .toast-container {
+        right: 16px;
+        bottom: 16px;
+    }
+   }
