@@ -36,12 +36,16 @@
     padding: 0;
 }
 
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 html {
     scroll-behavior: smooth;
     font-size: 16px;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
 }
 
 body {
@@ -50,9 +54,6 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    width: 100%;
-    max-width: 100%;
-    overflow-x: clip;
 }
 
 a {
@@ -156,7 +157,7 @@ img {
     background-color: var(--text-primary);
     color: var(--bg-secondary);
     text-align: center;
-    padding: 8px 16px;
+    padding: 10px 16px;
     font-size: 0.78rem;
     line-height: 1.4;
     letter-spacing: 0.04em;
@@ -174,7 +175,7 @@ img {
     top: 0;
     z-index: 100;
     width: 100%;
-    background-color: rgba(250, 249, 246, 0.92);
+    background-color: rgba(250, 249, 246, 0.94);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
 }
@@ -335,16 +336,15 @@ img {
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(20, 20, 20, 0.78) 0%, rgba(20, 20, 20, 0.35) 100%);
+    background: linear-gradient(90deg, rgba(20, 20, 20, 0.8) 0%, rgba(20, 20, 20, 0.35) 100%);
 }
 
-/* Важно: задаем только верхний и нижний padding, чтобы сохранялся боковой padding класса .container */
 .hero-content {
     position: relative;
     z-index: 2;
+    width: 100%;
     max-width: 660px;
-    padding-top: 60px;
-    padding-bottom: 60px;
+    padding: 60px 0;
 }
 
 .hero-subtitle {
@@ -358,7 +358,7 @@ img {
 
 .hero-title {
     font-family: var(--font-serif);
-    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    font-size: clamp(2.1rem, 5vw, 4.2rem);
     font-weight: 600;
     line-height: 1.08;
     margin-bottom: 20px;
@@ -485,12 +485,17 @@ img {
     background-color: var(--text-primary);
 }
 
-/* Результат работы ИИ-стилиста */
+/* Результат работы ИИ-стилиста — скрыт по умолчанию */
 .ai-result {
+    display: none;
     margin-top: 40px;
     padding-top: 36px;
     border-top: 1px solid var(--border-color);
     animation: fadeIn 0.5s ease;
+}
+
+.ai-result.active {
+    display: block;
 }
 
 .ai-result-header {
@@ -913,23 +918,20 @@ img {
 }
 
 /* ==========================================================================
-   Модальные окна, Backdrop и Корзина
+   Модальные окна, Backdrop и Корзина (строго position: fixed и скрыты)
    ========================================================================== */
 
 .backdrop {
+    display: none;
     position: fixed;
     inset: 0;
     background-color: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(3px);
     z-index: 900;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition);
 }
 
 .backdrop.active {
-    opacity: 1;
-    visibility: visible;
+    display: block;
 }
 
 .close-btn {
@@ -946,8 +948,9 @@ img {
     color: var(--text-primary);
 }
 
-/* Выдвижная корзина (используем transform, чтобы не растягивать мобильный экран) */
+/* Выдвижная корзина */
 .cart-drawer {
+    display: none;
     position: fixed;
     top: 0;
     right: 0;
@@ -956,15 +959,13 @@ img {
     height: 100vh;
     background-color: var(--bg-secondary);
     z-index: 1000;
-    display: flex;
     flex-direction: column;
     box-shadow: var(--shadow-lg);
-    transform: translateX(100%);
-    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 .cart-drawer.active {
-    transform: translateX(0);
+    display: flex;
+    animation: slideInRight 0.3s ease;
 }
 
 .cart-header {
@@ -1082,23 +1083,18 @@ img {
 
 /* Модальные окна */
 .modal {
+    display: none;
     position: fixed;
     inset: 0;
     z-index: 1000;
-    display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: var(--transition);
 }
 
 .modal.active {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
+    display: flex;
+    animation: fadeIn 0.25s ease;
 }
 
 .modal-content {
@@ -1463,8 +1459,7 @@ img {
     }
 
     .hero-content {
-        padding-top: 44px;
-        padding-bottom: 44px;
+        padding: 44px 0;
     }
 
     .hero-subtitle {
